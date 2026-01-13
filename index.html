@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramzan Mubarak Advance Wish</title>
+    
+    <!-- Meta Tags for Share Preview -->
+    <meta property="og:title" content="🌙 Ramzan Mubarak! 🌙">
+    <meta property="og:description" content="Aapke dost ne aapke liye special wish bheji hai. Click karein!">
+    <!-- Ek online generic Ramzan image link taaki share karte waqt khali na dikhe -->
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/4358/4358784.png">
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Baloo+Bhai+2:wght@600;800&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #020b16;
+            --card-bg: rgba(20, 30, 48, 0.85);
+            --gold: #FFD700;
+            --gold-gradient: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            --neon-green: #00ff88;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            /* Starry Background */
+            background-image: radial-gradient(white 1px, transparent 1px),
+                              radial-gradient(rgba(255,255,255,0.1) 2px, transparent 2px);
+            background-size: 50px 50px, 100px 100px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* 🎆 FIREWORKS ANIMATION (CSS Only) */
+        @keyframes firework {
+            0% { transform: translate(var(--x), var(--initialY)); width: var(--initialSize); opacity: 1; }
+            50% { width: 0.5vmin; opacity: 1; }
+            100% { width: var(--finalSize); opacity: 0; }
+        }
+        .firework, .firework::before, .firework::after {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0.5vmin; height: 0.5vmin;
+            border-radius: 50%;
+            box-shadow: 0 0 #fff;
+            animation: firework 2s infinite;
+        }
+        .fw1 { left: 20%; top: 20%; animation-delay: 0.5s; --x: -10vmin; --initialY: -10vmin; --initialSize: 1vmin; --finalSize: 20vmin; color: yellow; }
+        .fw2 { left: 80%; top: 15%; animation-delay: 1.2s; --x: 10vmin; --initialY: -20vmin; --initialSize: 1vmin; --finalSize: 20vmin; color: red; }
+        .fw3 { left: 50%; top: 10%; animation-delay: 2s; --x: 0vmin; --initialY: -15vmin; --initialSize: 1vmin; --finalSize: 30vmin; color: #00ff88; }
+
+        /* 🟡 ADS CONTAINER */
+        .ad-box {
+            width: 320px; height: 60px; margin: 10px auto;
+            background: #111; border: 1px dashed #444;
+            display: flex; align-items: center; justify-content: center;
+            color: #555; font-size: 10px; z-index: 5; position: relative;
+        }
+
+        /* 🕌 MAIN CARD DESIGN */
+        .main-card {
+            position: relative; z-index: 10;
+            width: 90%; max-width: 420px;
+            margin: 10px auto;
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        /* Animated Border Glow */
+        .main-card::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            z-index: -1; filter: blur(10px); opacity: 0.4;
+            background-size: 400%; animation: glowing 20s linear infinite; border-radius: 25px;
+        }
+        @keyframes glowing { 0% {background-position: 0 0;} 50% {background-position: 400% 0;} 100% {background-position: 0 0;} }
+
+        /* 🌙 Moon Icon Animation (CSS Art) */
+        .moon-icon {
+            font-size: 80px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+            margin-bottom: 10px;
+            animation: swing 3s ease-in-out infinite alternate;
+        }
+        @keyframes swing { from {transform: rotate(10deg);} to {transform: rotate(-10deg);} }
+
+        /* ✨ TEXT STYLING (Correct Order) */
+        
+        /* 1. Name (Top) */
+        .sender-name {
+            font-family: 'Baloo Bhai 2', cursive; /* Hindi/English friendly font */
+            font-size: 32px;
+            line-height: 1.2;
+            color: #fff;
+            text-transform: capitalize;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            background: linear-gradient(to right, #fff, #ddd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            animation: zoomIn 1s ease;
+        }
+        @keyframes zoomIn { from {transform: scale(0.5); opacity:0;} to {transform: scale(1); opacity:1;} }
+
+        /* 2. Connector Text */
+        .connector-text {
+            font-size: 16px;
+            color: #bbb;
+            margin: 5px 0;
+            font-weight: 400;
+        }
+
+        /* 3. Greeting (Bottom - Big & Gold) */
+        .greeting-main {
+            font-family: 'Amiri', serif;
+            font-size: 42px;
+            line-height: 1.3;
+            margin: 10px 0;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 0px rgba(0,0,0,1));
+            animation: heartbeat 2s infinite;
+        }
+        @keyframes heartbeat { 0% {transform: scale(1);} 5% {transform: scale(1.1);} 10% {transform: scale(1);} 15% {transform: scale(1.1);} 50% {transform: scale(1);} 100% {transform: scale(1);} }
+
+        /* 👇 INPUT SECTION */
+        .input-box {
+            margin-top: 20px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #444;
+            background: #000;
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            outline: none;
+            box-sizing: border-box;
+        }
+        input:focus { border-color: var(--gold); }
+
+        .share-btn {
+            background: linear-gradient(90deg, #00c6ff, #0072ff);
+            color: white;
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.5);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        /* 📱 SHARE POPUP */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 999;
+            align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: #1a1a1a; padding: 25px; border-radius: 15px;
+            width: 90%; max-width: 300px; text-align: center;
+            border: 1px solid var(--gold);
+        }
+        .social-btn {
+            display: block; width: 100%; padding: 12px; margin: 10px 0;
+            border-radius: 8px; color: white; text-decoration: none; font-weight: bold;
+        }
+        .wa { background: #25D366; }
+        .fb { background: #1877F2; }
+        .tg { background: #0088cc; }
+
+    </style>
+</head>
+<body>
+
+    <!-- 🎆 Fireworks Background -->
+    <div class="firework fw1"></div>
+    <div class="firework fw2"></div>
+    <div class="firework fw3"></div>
+
+    <!-- 🟡 AD 1: Top -->
+    <div class="ad-box">
+        <script type="text/javascript">
+            atOptions = { 'key' : '1ccec7c6f2577aa7b08b2a8f5b84a4eb', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/1ccec7c6f2577aa7b08b2a8f5b84a4eb/invoke.js"></script>
+    </div>
+
+    <!-- 🕌 MAIN CARD -->
+    <div class="main-card">
+        
+        <!-- Animated Icon (No Image File Needed) -->
+        <div class="moon-icon">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-mosque" style="font-size: 40px; margin-left: -20px; color: white;"></i>
+        </div>
+
+        <!-- ✅ CORRECTED TEXT ORDER -->
+        
+        <!-- 1. Name -->
+        <div id="displayName" class="sender-name">Mohammed Tahir</div>
+        
+        <!-- 2. Connector -->
+        <div class="connector-text">ki taraf se aap sabko advance mein</div>
+        
+        <!-- 3. Main Greeting -->
+        <div class="greeting-main">Ramzan Mubarak</div>
+        
+        <!-- 🟡 AD 2: Middle -->
+        <div class="ad-box" style="border:none; background:transparent;">
+            <script type="text/javascript">
+                atOptions = { 'key' : '1ccec7c6f2577aa7b08b2a8f5b84a4eb', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+            </script>
+            <script type="text/javascript" src="https://www.highperformanceformat.com/1ccec7c6f2577aa7b08b2a8f5b84a4eb/invoke.js"></script>
+        </div>
+
+        <!-- 👇 Input -->
+        <div class="input-box">
+            <h3 style="margin: 0 0 10px 0; color: var(--gold);">👇 Apna Naam Likhein 👇</h3>
+            <input type="text" id="nameInput" placeholder="Yahan Naam Dalein..." oninput="updateName()">
+            
+            <button class="share-btn" onclick="openModal()">
+                <span>Share Karein</span> <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- 🟡 AD 3: Bottom -->
+    <div class="ad-box">
+        <script type="text/javascript">
+            atOptions = { 'key' : '1ccec7c6f2577aa7b08b2a8f5b84a4eb', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highperformanceformat.com/1ccec7c6f2577aa7b08b2a8f5b84a4eb/invoke.js"></script>
+    </div>
+
+    <footer style="color: #666; font-size: 11px; margin-top: 20px; padding-bottom: 50px;">
+        Make your own Ramzan Card &copy; 2024
+    </footer>
+
+    <!-- 📱 SHARE POPUP MENU -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:white; margin-top:0;">Share Karein</h3>
+            <a href="#" class="social-btn wa" onclick="share('whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="#" class="social-btn fb" onclick="share('facebook')"><i class="fab fa-facebook-f"></i> Facebook</a>
+            <a href="#" class="social-btn tg" onclick="share('telegram')"><i class="fab fa-telegram"></i> Telegram</a>
+            <button onclick="closeModal()" style="background:#333; color:white; border:none; padding:10px; border-radius:5px; margin-top:10px; width:100%;">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        // 🔹 TRACKING SETUP
+        const firebaseConfig = {
+            apiKey: "YOUR-API-KEY-HERE",
+            authDomain: "your-project.firebaseapp.com",
+            databaseURL: "https://your-project-default-rtdb.firebaseio.com",
+            projectId: "your-project",
+            storageBucket: "your-project.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+        try { firebase.initializeApp(firebaseConfig); var db = firebase.database(); } catch(e){}
+
+        // 🔹 LOGIC
+        const urlParams = new URLSearchParams(window.location.search);
+        var currentName = urlParams.get('n');
+        
+        // Agar URL mein naam hai, toh use dikhao
+        if(currentName) {
+            currentName = decodeURIComponent(currentName).replace(/[<>]/g, "");
+            document.getElementById('displayName').innerText = currentName;
+            // Title update for browser
+            document.title = currentName + " ki taraf se Ramzan Mubarak";
+            
+            if(typeof db !== 'undefined') db.ref('views').push({ name: currentName, time: Date.now() });
+        }
+
+        // Live Typing Update
+        function updateName() {
+            let val = document.getElementById('nameInput').value;
+            if(val) document.getElementById('displayName').innerText = val;
+        }
+
+        // 🔹 POPUP CONTROL
+        function openModal() {
+            let name = document.getElementById('nameInput').value;
+            if(!name) { alert("Naam likhna zaroori hai!"); return; }
+            document.getElementById('shareModal').style.display = 'flex';
+        }
+        function closeModal() {
+            document.getElementById('shareModal').style.display = 'none';
+        }
+
+        // 🔹 SHARE FUNCTION
+        function share(platform) {
+            var name = document.getElementById('nameInput').value;
+            var baseUrl = window.location.href.split('?')[0];
+            var finalLink = `${baseUrl}?n=${encodeURIComponent(name)}`;
+            
+            // 🔥 Message Text (User ka naam sabse pehle)
+            var msg = `🌙 *${name}* ki taraf se aap sabko *Advance mein Ramzan Mubarak*! ✨\n\nNiche link par click karke dekhein 👇\n${finalLink}`;
+
+            if(typeof db !== 'undefined') db.ref('shares').push({ name: name, platform: platform, time: Date.now() });
+
+            if(platform === 'whatsapp') {
+                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+            } else if(platform === 'facebook') {
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(finalLink)}`, '_blank');
+            } else if(platform === 'telegram') {
+                window.open(`https://telegram.me/share/url?url=${encodeURIComponent(finalLink)}&text=${encodeURIComponent(msg)}`, '_blank');
+            }
+            closeModal();
+        }
+    </script>
+</body>
+</html>
